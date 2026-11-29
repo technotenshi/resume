@@ -59,10 +59,9 @@ Recent history uses short, imperative commit subjects such as `Update CLAUDE.md.
 - **OG image `400 Invalid island request hash`:** either a stale Nuxt prerender cache (fix: `docker compose run --rm app sh -c 'rm -rf node_modules/.cache/nuxt && yarn build'`) or a version mismatch between nuxt 4.4.x and nuxt-og-image below 6.5.1 (fix: keep `"nuxt-og-image": "^6.5.1"` in `resolutions` in `package.json`).
 - **TypeScript 7 breaks `vue-tsc`:** `vue-tsc` 3.3.x triggers `ERR_PACKAGE_PATH_NOT_EXPORTED` with TypeScript 7, so `yarn typecheck` fails locally. This is accepted and logged in `docs/DECISIONS.md`. The CI typecheck step in `.github/workflows/node.js.yml` is an explicit skip, so green CI does not mean typecheck passed. Restore the step once `vue-tsc` ships TypeScript 7 support.
 - **Codacy inline suppression is not supported:** suppress a finding through `.codacy.yml` with global `exclude_paths`. Inline comments such as `# codacy-disable-next-line` have no effect.
-- **Claude Code hooks (`.claude/settings.json`):** PostToolUse hooks run automatically. Editing `.vue` or `.ts` files triggers typecheck, and editing `tests/unit/` triggers unit tests, with output shown inline. A PreToolUse hook blocks direct edits to `yarn.lock`.
 
 ## Agent Automations
-Skills live in `.claude/skills/` and `.agents/skills/`:
+Skills live in `.agents/skills/`:
 - `/verify-build` runs typecheck, unit tests, and build in sequence.
 - `/merge-dep-prs` batch-merges dependency PRs and handles `yarn.lock` regeneration.
 - `/update-resume` guides edits to `data/resume.ts` with post-edit validation.
